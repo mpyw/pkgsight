@@ -30,7 +30,7 @@ func main() {
 // runMain runs the command line in args, the program name first, and
 // returns the exit status. Interrupting ctx stops the server.
 //
-//declscope:shared // the tests in utils_test.go run every command through it
+//declscope:shared(test) // the tests in utils_test.go run every command through it
 func runMain(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	err := mainCommand(stdout, stderr).Run(ctx, args)
 	exit, isExit := errors.AsType[cli.ExitCoder](err)
